@@ -5,6 +5,18 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Security - Never commit real API tokens or credentials
+*.env
+API.env
+config.js
+config/personal.js
+.env.local
+.env.production
+
+# Chrome extension private keys
+*.pem
+key.pem
+
 # Runtime data
 pids
 *.pid

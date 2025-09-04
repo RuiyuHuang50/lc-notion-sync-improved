@@ -1,20 +1,55 @@
-# lc_notion_sync_chorme_extension
-An chorme extension that can help you insert the leetcode problems and your code into your notion data base
+# LeetCode to Notion Chrome Extension (Enhanced Version)
 
-# LeetCode to Notion
+A Chrome extension that automatically saves LeetCode problems and solutions to your Notion database with improved error handling and robustness.
 
-This project allows users to automatically save LeetCode problems and solutions to a Notion database using a Chrome extension and a proxy server.
+## 🙏 Credits
 
-## Features
+This project is forked from [xiangxichen26/lc_notion_sync_chorme_extension](https://github.com/xiangxichen26/lc_notion_sync_chorme_extension) with significant improvements and enhancements.
 
-- Automatically fetch LeetCode problem details and code.
-- Save the fetched data to a Notion database.
-- Use a proxy server to handle CORS issues.
+## 🚀 What's New in This Version
 
-## Components
+### 🐛 Critical Bug Fixes
+- **Fixed Empty Notion Pages**: Resolved issue where original extension created blank pages when data extraction failed
+- **Problem Number Extraction**: Enhanced parsing logic to reliably capture LeetCode problem numbers
+- **Content Validation**: Added checks to ensure content exists before creating Notion blocks
+- **Graceful Degradation**: Extension now saves partial data instead of failing completely
 
-- `leetcode_to_notion/`: The Chrome extension to fetch LeetCode data.
-- `notion-proxy/`: The proxy server to handle Notion API requests.
+### Enhanced Features
+- **Improved Error Handling**: Better debugging with detailed error messages and status codes  
+- **Robust Content Processing**: Smart handling of missing content with graceful fallbacks
+- **Enhanced Data Scraping**: More reliable extraction of LeetCode page data with multiple fallback strategies
+- **Better Logging**: Comprehensive console logging for easier troubleshooting
+- **Code Quality**: Updated to modern JavaScript practices
+
+### Technical Improvements
+- **Conditional Content Blocks**: Only creates sections when content is available (prevents empty pages)
+- **Defensive Programming**: Null checks and fallback handling throughout
+- **Enhanced Debugging**: Request body logging for failed API calls
+- **Smart Title Fallbacks**: Generates meaningful titles even when extraction partially fails
+- **Improved Manifest**: Updated to version 2.0 with cleaner structure
+
+## ⚠️ Important: Security Notice
+
+Unlike the original repository, this version requires you to configure your own Notion API credentials for security reasons. **Never commit real API tokens to version control.**
+
+## ✨ Features
+
+### Core Functionality
+- **Automatic Data Extraction**: Fetch LeetCode problem details, difficulty, topics, and your code
+- **Notion Integration**: Save problems directly to your Notion database with structured formatting
+- **CORS Handling**: Proxy server to handle cross-origin requests securely
+
+### Enhanced in This Version
+- **Smart Content Processing**: Only creates content blocks when data is available
+- **Improved Error Recovery**: Continues saving even if some data elements are missing
+- **Better Code Handling**: Conditional code block creation with language detection
+- **Enhanced Debugging**: Comprehensive logging for troubleshooting scraping issues
+- **Robust Selectors**: More reliable element detection on LeetCode pages
+
+## 📁 Project Structure
+
+- **`lc_to_notion/`**: Enhanced Chrome extension with improved error handling and bug fixes
+- **`notion-proxy/`**: Proxy server for handling Notion API requests securely
 
 ## Installation
 
@@ -36,47 +71,116 @@ https://www.notion.so/0619986c00ba45c9bea6db875920ab30?v=73a2ebfcd91744e2a08154f
 ![image](https://github.com/user-attachments/assets/1cff2ebb-8464-4958-a471-0ab5767a50d6)
 6. Connect your database with your api
 ![image](https://github.com/user-attachments/assets/17810d8b-cf5c-46eb-872a-af3ddbb16c72)
-7. Navigate to the **lc_to_notion** directory:
-```
+7. Navigate to the **lc_to_notion** directory and open **background.js**:
+```bash
 cd lc_to_notion
 ```
-8. Navigate to the **background.js** file and add your notion api token, database id and port
-```
-const NOTION_TOKEN = 'your api token';
-const DATABASE_ID = 'your database id';
-const PROXY_URL = 'your PROXY_URL';
+8. Replace the placeholder values in **background.js** with your actual credentials:
+```javascript
+const NOTION_TOKEN = 'your_actual_api_token_here';
+const DATABASE_ID = 'your_actual_database_id_here';
+const PROXY_URL = 'http://localhost:3000/notion'; // or your deployed proxy URL
 ```
 
 ### Step 3: Set up the Notion Proxy
 1. Navigate to the **notion-proxy** directory:
-```
-cd notion-proxy
+```bash
+cd ../notion-proxy
 ```
 2. Install dependencies:
-```
+```bash
 npm install
 ```
-3. Create a .env file in the notion-proxy directory and add your Notion API token:
-```
-NOTION_TOKEN=your_notion_token
+3. Update the **API.env** file with your Notion API token:
+```bash
+NOTION_TOKEN=your_actual_notion_token_here
 PORT=3000
 ```
 4. Start the proxy server:
-```
+```bash
 npm start
 ```
 
+### Step 4: Install the Chrome Extension
+1. Open Chrome and go to **chrome://extensions/**
+2. Enable "**Developer mode**" (toggle on the top right)
+3. Click "**Load unpacked**" and select the **lc_to_notion** directory
+4. The extension icon should appear in your browser toolbar
 
-### Step 4: Set up the Chrome Extension
-1. Open Chrome and go to **chrome://extensions/**.
-2. Enable "**Developer mode**" (toggle on the top right).
-3. Click "Load unpacked" and select the **lc_to_notion** directory.
-4. Update the **background.js file** in the extension to point to your proxy server URL:
-```
-const PROXY_URL = 'http://localhost:3000/notion'; // or your deployed server URL
-```
+## 🎯 Usage
+1. **Start the proxy server** (if not already running):
+   ```bash
+   cd notion-proxy && npm start
+   ```
+2. **Navigate to any LeetCode problem page**
+3. **Click the extension icon** in your browser toolbar
+4. **Click "Save to Notion"** - the problem will be automatically saved to your database
+
+> **Note**: This enhanced version provides better error messages and handles edge cases that caused empty pages in the original extension.
 ## Usage
 1. Navigate to a LeetCode problem page.
 2. Click on the Chrome extension icon.
 3. The problem details and code will be automatically saved to your Notion database.
+
+## 📋 Changelog - Improvements Made
+
+### 🐛 Critical Fixes
+- **Empty Notion pages bug** - Fixed issue where original extension created blank pages when LeetCode data extraction failed
+- **Problem number parsing** - Enhanced logic to reliably extract problem numbers from various LeetCode URL formats
+- **Content validation** - Added checks to prevent creating empty content blocks
+- **Data extraction reliability** - Multiple fallback strategies when page elements are missing
+
+### Added
+- **Enhanced error handling** with detailed status codes and request body logging
+- **Conditional content processing** - only creates sections when content exists
+- **Improved data validation** with graceful fallbacks for missing elements
+- **Better debugging tools** with comprehensive console logging
+- **Robust selector handling** for LeetCode page changes
+- **Smart title generation** - creates meaningful fallback titles when extraction fails
+
+### Changed
+- **Content script logic** - more defensive programming with null checks
+- **Error messages** - include request details for easier debugging  
+- **Code formatting** - updated to modern JavaScript standards
+- **Manifest version** - bumped to 2.0 with cleaner structure
+- **API request handling** - better error context and debugging information
+
+### Fixed
+- **Empty content handling** - prevents errors when some page elements are missing
+- **Code block creation** - only adds code when actually present
+- **Quote consistency** - standardized to double quotes throughout
+- **Problem number extraction** - more robust parsing with fallbacks
+- **Partial data handling** - saves what's available instead of failing completely
+
+### Security
+- **Token placeholders** - removed hardcoded credentials (users must configure their own)
+- **Environment variable support** - better credential management
+
+## 🔧 Troubleshooting
+
+### Common Issues
+1. **Extension not saving data**: Check console logs for specific error messages
+2. **Missing problem details**: LeetCode may have updated their page structure
+3. **Proxy connection errors**: Ensure the proxy server is running on the correct port
+
+### Debug Mode
+The enhanced version includes detailed logging. Open Chrome DevTools (F12) to see:
+- Data extraction results
+- API request/response details  
+- Specific errors with context
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Make your changes
+4. Ensure no sensitive data is committed
+5. Test thoroughly with placeholder credentials
+6. Submit a pull request
+
+## 📄 License
+
+MIT License - see [LICENSE](LICENSE) file for details.
+
+This project maintains the same license as the original repository by [xiangxichen26](https://github.com/xiangxichen26).
 
