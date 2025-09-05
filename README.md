@@ -2,6 +2,24 @@
 
 A Chrome extension that automatically saves LeetCode problems and solutions to your Notion database with improved error handling and robustness.
 
+* **Add to Notion:**
+
+<img width="907" height="358" alt="image" src="https://github.com/user-attachments/assets/c915fe9f-953a-42d0-babe-6bbafab47bc5" />
+
+* **Page on Notion:**
+
+<img width="1044" height="306" alt="image" src="https://github.com/user-attachments/assets/f2476e1c-b1df-470a-93b1-7e3f555653ef" />
+
+* **What show on the page:**
+
+<div align="center">
+  <img width="30%" alt="image1" src="https://github.com/user-attachments/assets/8b4305b3-7fa9-4db1-baa4-008be1944f8f" />
+  <img width="30%" alt="image2" src="https://github.com/user-attachments/assets/741748f9-5bc1-4d15-9396-f025846c0d82" />
+  <img width="30%" alt="image3" src="https://github.com/user-attachments/assets/6c553c27-8e07-4154-ac6e-877e4fc2e6ff" />
+</div>
+
+
+
 ## 🙏 Credits
 
 This project is forked from [xiangxichen26/lc_notion_sync_chorme_extension](https://github.com/xiangxichen26/lc_notion_sync_chorme_extension) with significant improvements and enhancements.
